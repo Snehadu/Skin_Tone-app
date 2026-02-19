@@ -1,26 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Skin Tone Detection</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Tone Analyzer - AI Powered</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Skin Tone Analyzer</h1>
+            <p>Upload a photo to identify your skin tone using AI</p>
+        </header>
 
-<body class="bg-light">
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-content">
+                        <img src="https://img.icons8.com/fluency/96/upload-to-cloud.png" alt="upload">
+                        <h3>Click to upload or drag and drop</h3>
+                        <p>PNG, JPG, JPEG up to 16MB</p>
+                        <button class="btn-select" onclick="document.getElementById('imageInput').click()">
+                            Select Image
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h3>Preview</h3>
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="Preview">
+                    </div>
+                    <button class="btn-analyze" id="analyzeBtn">Analyze Skin Tone</button>
+                    <button class="btn-reset" id="resetBtn">Upload Different Image</button>
+                </div>
+            </div>
 
-<nav class="navbar navbar-dark bg-dark px-4">
-    <span class="navbar-brand mb-0 h1">Skin Tone Detection App</span>
-    <div>
-        <a href="/login" class="btn btn-outline-light me-2">Login</a>
-        <a href="/register" class="btn btn-success">Register</a>
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your skin tone...</p>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="result-card">
+                    <div class="skin-tone-badge" id="skinToneBadge"></div>
+                    <h3 id="skinToneName"></h3>
+                    <div class="confidence-meter">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <p class="confidence-text" id="confidenceText"></p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h4>📝 Description</h4>
+                        <p id="description"></p>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h4>✨ Characteristics</h4>
+                        <p id="characteristics"></p>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h4>💡 Suggestions</h4>
+                        <p id="suggestions"></p>
+                    </div>
+                </div>
+
+                <div class="visualization-section">
+                    <h4>🔍 Skin Detection Visualization</h4>
+                    <div class="visualization-container">
+                        <img id="visualizationImage" src="" alt="Skin Detection">
+                    </div>
+                    <p class="note">Green overlay shows detected skin regions</p>
+                </div>
+
+                <button class="btn-new-analysis" onclick="resetUpload()">New Analysis</button>
+            </div>
+        </main>
     </div>
-</nav>
 
-<div class="container text-center mt-5">
-    <h1 class="fw-bold">Welcome 👋</h1>
-    <p class="lead">Upload your image and detect your skin tone using AI</p>
-
-    <a href="/upload" class="btn btn-primary btn-lg mt-3">Start Detection</a>
-</div>
-
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
